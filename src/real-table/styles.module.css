@@ -1,0 +1,199 @@
+.table {
+    display: flex;
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    --table-header-height: var(--table-row-height);
+    --table-row-border-radius: 16px;
+}
+
+.left {
+    width: fit-content;
+}
+
+.left .body {
+    overflow-y: auto;
+    scrollbar-width: none;
+    height: 100%;
+    overscroll-behavior: none;
+}
+
+.main {
+    flex: 1;
+    width: 100%;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    width: 100%;
+    min-height: var(--table-header-height);
+    height: var(--table-header-height);
+
+    /* TODO: remove */
+    background: orange;
+}
+
+.headerRow {
+    display: flex;
+}
+
+.stickyAnchor {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+}
+
+.anchoredContent {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    /* TODO: подумать нужно ли */
+    /* width: var(--table-block-width); */
+
+    will-change: transform;
+}
+
+.main .header {
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: none;
+}
+
+.rowContent {
+    display: flex;
+}
+
+.leftPinnedCells {
+    display: flex;
+
+    background: rgba(69, 70, 75, 0.20);
+
+    border-top-left-radius: 16px;
+    border-bottom-left-radius: 16px;
+}
+
+div[role="cell"] {
+    padding: 10px;
+}
+
+.row {
+    height: var(--table-row-height);
+    display: flex;
+    gap: 10px;
+}
+
+.cells {
+    display: flex;
+    position: relative;
+}
+
+.left .anchoredContent {
+    transform: translate(0, calc(var(--scroll-y) * -1));
+}
+
+.body .anchoredContent {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.main .body {
+    overflow: auto;
+    overscroll-behavior: none;
+}
+
+.main .header .anchoredContent {
+    transform: translate(calc(var(--scroll-x) * -1), 0);
+}
+
+.body {
+    flex: 1;
+}
+
+
+.short {
+    width: 900px !important;
+}
+
+
+.main .body .row {
+    transform: translate(0, calc(var(--scroll-y) * -1));
+}
+
+.main .body .row .rowContent {
+    flex: 1;
+    overflow: hidden;
+
+    border-top-right-radius: 16px;
+    border-bottom-right-radius: 16px;
+    background: rgba(69, 70, 75, 0.20);
+    /* backdrop-filter: blur(40px); */
+}
+
+.main .body .row .rowContent .cells {
+    transform: translate(calc(var(--scroll-x) * -1), 0);
+}
+
+.main .body .row.striped .rowContent {
+    flex: 1;
+    overflow: hidden;
+
+    background: none;
+    backdrop-filter: none;
+}
+
+
+.left .row.striped .leftPinnedCells {
+    background: url("./assets/stripes.svg");
+}
+
+.stripedBackground {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: calc(var(--table-left-pinned-cells-width) * -1);
+    right: 0;
+    bottom: 0;
+
+    background: url("./assets/stripes.svg");
+}
+
+
+.headerRow {
+    display: flex;
+}
+
+
+.main .row .rowActions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-right: 10px;
+    cursor: pointer;
+}
+
+.rowHover {
+    position: fixed;
+    z-index: 1000;
+
+    border-radius: var(--table-row-border-radius);
+
+    pointer-events: none;
+    border: 1px solid orange;
+
+    height: var(--table-row-height);
+    width: calc(var(--table-visible-row-part-width) + var(--table-left-pinned-cells-width));
+}
+
+.row.hoverable {
+    cursor: pointer;
+}

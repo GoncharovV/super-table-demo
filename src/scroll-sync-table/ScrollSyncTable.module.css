@@ -1,0 +1,201 @@
+.table {
+    display: flex;
+
+    gap: 20px;
+
+    width: 100%;
+    height: 100%;
+}
+
+.left {
+    min-width: 100px;
+
+    /* overflow: hidden; */
+}
+
+.main {
+    flex: 1;
+
+    width: 100%;
+}
+
+.main .header {
+    overflow: hidden;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    height: 100%;
+}
+
+.header {
+    display: flex;
+
+    background: orange;
+    width: 100%;
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.row > div {
+    display: flex;
+}
+
+.body {
+    flex: 1;
+    overflow: auto;
+}
+
+.left .body {
+    /* overflow: hidden; */
+
+    scrollbar-width: none;
+}
+
+.mainSizeContainer {
+    min-width: 2000px; /*var(--table-row-width);*/
+    min-height: calc(var(--table-row-height) * var(--table-rows-count));
+    /* background: linear-gradient(45deg, rgba(255, 0, 0, 0.386) 0%, rgba(0, 0, 0, 0.2) 100%); */
+}
+
+.mainSizeHeaderContainer {
+    min-width: 2000px;
+    height: var(--table-row-height);
+}
+
+.mainSizeContainer .sticky {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+
+    background: black;
+}
+
+.mainSizeContainer .sticky .absolute {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    
+
+    will-change: transform;
+}
+
+.rowWrapper {
+
+}
+
+.main .body .rowWrapper {
+    width: 978px;
+    height: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid darkturquoise;
+    transform: translate(0, calc(var(--scroll-y) * -1));
+}
+
+.short {
+    width: 900px !important;
+}
+
+
+.main .body .row {
+    transform: translate(calc(var(--scroll-x) * -1), 0);
+}
+.main .body .row.striped  {
+    width: fit-content;
+}
+.main .body .row.striped > div {
+    width: fit-content;
+    background: url("./assets/stripes.svg");
+}
+
+
+.headerRow {
+    display: flex;
+}
+
+.mainSizeHeaderContainer .sticky {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+
+    background: black;
+}
+
+.mainSizeHeaderContainer .sticky .absolute {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    transform: translate(calc(var(--scroll-x) * -1), 0);
+
+    will-change: transform;
+}
+
+.left .header {
+    height: var(--table-row-height);
+}
+
+.leftSizeContainer {
+    min-width: 100px;
+    min-height: calc(var(--table-row-height) * var(--table-rows-count));
+}
+
+.leftSizeContainer .sticky {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+
+    background: black;
+}
+
+.leftSizeContainer .sticky .absolute {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    transform: translate(0, calc(var(--scroll-y) * -1));
+
+    will-change: transform;
+}
+
+.row {
+    border: 1px solid red;
+    height: var(--table-row-height);
+}
+
+.left .row {
+    width: 100px;
+    
+}
+.left.right {
+
+}
+
+.main .body {
+    /* scrollbar-width: none; */
+    /* scrollbar-width: 1px; */
+}
+
+.right .body {
+    scrollbar-width: unset;
+}
+
+.right .body {
+    overflow-x: hidden;
+}

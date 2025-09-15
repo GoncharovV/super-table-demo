@@ -1,0 +1,11 @@
+.row {
+    background: url("./stripes.svg");
+
+    transform: translateX(100px);
+}
+
+.wrapper {
+    width: 500px;
+    border-radius: 14px;
+    overflow: hidden;
+}

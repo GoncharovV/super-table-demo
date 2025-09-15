@@ -1,0 +1,140 @@
+.table {
+    width: 100%;
+    height: 100%;
+}
+
+.scrollable {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    position: relative;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    /* position: relative; */
+}
+
+.headerRow {
+    position: sticky;
+    top: 0;
+
+    width: fit-content;
+
+    display: flex;
+
+    height: 40px;
+    font-size: 20px;
+
+    background: coral;
+    z-index: 1000;
+
+    padding-left: 100px; /*var(--left-actions-width);*/
+    padding-right: 100px; /*var(--right-actions-width);*/
+/* 
+    padding-left: var(--left-actions-width);
+    padding-right: var(--right-actions-width); */
+}
+
+.row {
+    display: flex;
+
+    width: fit-content;
+
+    position: relative;
+
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+
+    --table-row-content-width: calc(var(--table-width) - var(--left-actions-width) - var(--right-actions-width) - 15px);
+}
+
+.rowContent {
+    display: flex;
+    width: fit-content;
+
+    padding-left: 100px; /*var(--left-actions-width);*/
+    padding-right: 100px; /*var(--right-actions-width);*/
+
+    z-index: 100;
+}
+
+.rowBackside,
+.rowHover {
+    position: absolute;
+    left: var(--left-actions-width);
+    height: 100%;
+    width: var(--table-row-content-width);
+    border-radius: 16px;
+    border: 1px solid transparent;
+}
+
+.rowBackside {
+    background: rgba(69, 70, 75, 0.2);
+
+    backdrop-filter: blur(40px);
+
+    z-index: -1;
+    
+}
+
+.row:hover .rowHover {
+    border: 1px solid coral;
+}
+
+.rowHover {
+    pointer-events: none;
+}
+
+.leftStickyContainer,
+.rowBacksideContainer {
+    position: sticky;
+    left: 0;
+    width: 0;
+    height: 100%;
+    z-index: 200;
+}
+
+.rowBacksideContainer {
+    z-index: -1;
+}
+
+.rightStickyContainer {
+    position: sticky;
+    right: 0;
+    width: 0;
+    height: 100%;
+    z-index: 200;
+}
+
+.leftActions {
+    width: 100px;
+    min-width: 100px;
+    height: 100%;
+    background: orange;
+    z-index: 200;
+
+    position: absolute;
+}
+
+
+
+.rightActions {
+    width: 100px;
+    min-width: 100px;
+    height: 100%;
+    background: orange;
+    z-index: 200;
+
+    position: absolute;
+    right: 0;
+}
+
+.leftActions,
+.rightActions {
+    z-index: 200;
+}

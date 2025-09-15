@@ -1,0 +1,29 @@
+{
+  "name": "super-table",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tanstack/react-table": "8.21.3",
+    "classnames": "2.5.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-virtualized-auto-sizer": "1.0.26"
+  },
+  "devDependencies": {
+    "@goncharovv/eslint-config": "1.0.6",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.33.0",
+    "globals": "16.4.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.1.2"
+  }
+}
